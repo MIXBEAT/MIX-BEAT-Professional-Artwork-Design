@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIX BEAT | Professional Artwork Design</title>
+    <link rel="icon" type="image/x-icon" href="https://i.postimg.cc/WbqXPxsG/Whats-App-Image-2025-12-18-at-10-26-12-AM-(1).jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0a0a0a;
+            --secondary-dark: #1a1a1a;
+            --accent-red: #b2e639;
+            --accent-gold: #d4af37;
+            --metallic-gray: #7d7d7d;
+            --light-gray: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--primary-dark);
+            color: var(--light-gray);
+            overflow-x: hidden;
+        }
+
+        /* Header with Logo */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background-color: rgba(10, 10, 10, 0.95);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            border-bottom: 2px solid var(--accent-red);
+        }
+
+        .header-logo {
+            height: 50px;
+            width: auto;
+            border-radius: 50%;
+            margin-right: 20px;
+        }
+
+        .site-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            color: white;
+            font-weight: 700;
+        }
+
+        .site-title span {
+            color: var(--accent-red);
+        }
+
+        /* Cinematic Intro - FIXED */
+        #cinematic-intro {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: #000;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            transition: opacity 1s ease-in-out;
+        }
+
+        #cinematic-intro.hidden {
+            display: none !important;
+            opacity: 0 !important;
+            visibility: hidden !important;
+        }
+
+        .cd-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin-bottom: 40px;
+        }
+
+        .cd-disc {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1a1a1a 0%, #333 50%, #1a1a1a 100%);
+            position: relative;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+            animation: rotate 20s linear infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cd-disc::before {
+            content: '';
+            position: absolute;
+            width: 90%;
+            height: 90%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #000 0%, #222 100%);
+        }
+
+        .cd-disc::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: var(--accent-red);
+            z-index: 2;
+        }
+
+        .cd-hole {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #000;
+            z-index: 1;
+        }
+
+        .logo-center {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 3;
+        }
+
+        .logo-center-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .intro-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeIn 2s forwards 1.5s;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Main Content - FIXED */
+        .main-content {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1s ease, visibility 0s 1s;
+        }
+
+        .main-content.active {
+            opacity: 1;
+            visibility: visible;
+            display: block;
+            transition: opacity 1s ease, visibility 0s 0s;
+        }
+
+        /* Artwork Design Section */
+        .artwork-section {
+            min-height: 100vh;
+            padding: 140px 50px 80px 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            color: var(--accent-red);
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+            text-align: center;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: var(--accent-gold);
+        }
+
+        /* Main Container */
+        .main-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            gap: 50px;
+        }
+
+        /* Artist Animation Container */
+        .artist-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            min-height: 600px;
+        }
+
+        /* Artist Scene */
+        .artist-scene {
+            width: 400px;
+            height: 400px;
+            position: relative;
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            border-radius: 20px;
+            border: 3px solid var(--metallic-gray);
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Artist Character */
+        .artist {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 200px;
+        }
+
+        .artist-body {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 120px;
+            background-color: #333;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .artist-head {
+            position: absolute;
+            bottom: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background-color: #444;
+            border-radius: 50%;
+        }
+
+        .artist-arms {
+            position: absolute;
+            bottom: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .arm {
+            width: 50px;
+            height: 10px;
+            background-color: #333;
+            border-radius: 5px;
+        }
+
+        .arm.left {
+            animation: typeLeft 2s infinite;
+            transform-origin: right center;
+        }
+
+        .arm.right {
+            animation: typeRight 2s infinite;
+            transform-origin: left center;
+        }
+
+        @keyframes typeLeft {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(-20deg); }
+        }
+
+        @keyframes typeRight {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(20deg); }
+        }
+
+        /* Laptop */
+        .laptop {
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 70px;
+            background-color: #222;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .laptop-screen {
+            position: absolute;
+            top: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 50px;
+            background-color: #1a1a1a;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .screen-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .design-preview {
+            width: 80%;
+            height: 30px;
+            background: linear-gradient(90deg, var(--accent-red), var(--accent-gold));
+            border-radius: 3px;
+            margin-bottom: 5px;
+        }
+
+        .design-layers {
+            display: flex;
+            gap: 2px;
+        }
+
+        .layer {
+            width: 10px;
+            height: 10px;
+            background-color: var(--accent-red);
+            border-radius: 1px;
+        }
+
+        .layer:nth-child(2) {
+            background-color: var(--accent-gold);
+        }
+
+        .layer:nth-child(3) {
+            background-color: var(--metallic-gray);
+        }
+
+        /* Keyboard */
+        .keyboard {
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 20px;
+            background-color: #111;
+            border-radius: 3px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .enter-key {
+            width: 30px;
+            height: 15px;
+            background-color: var(--accent-red);
+            border-radius: 3px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .enter-key:hover {
+            background-color: var(--accent-gold);
+            transform: scale(1.1);
+        }
+
+        .enter-key span {
+            font-size: 0.6rem;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Stars and Sparkles */
+        .stars-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: transparent;
+            opacity: 0;
+        }
+
+        .star::before {
+            content: '✦';
+            position: absolute;
+            color: var(--accent-gold);
+            font-size: 20px;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: var(--accent-red);
+            border-radius: 50%;
+            opacity: 0;
+            filter: blur(1px);
+        }
+
+        /* Artwork Form Container */
+        .form-container {
+            flex: 1;
+            background: rgba(26, 26, 26, 0.9);
+            border-radius: 20px;
+            border: 3px solid var(--accent-red);
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+        }
+
+        .form-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            color: var(--accent-gold);
+            margin-bottom: 30px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--light-gray);
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .required::after {
+            content: ' *';
+            color: var(--accent-red);
+        }
+
+        /* Textarea */
+        .artwork-description {
+            width: 100%;
+            min-height: 150px;
+            padding: 15px;
+            background-color: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--metallic-gray);
+            border-radius: 10px;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            line-height: 1.6;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+
+        .artwork-description:focus {
+            outline: none;
+            border-color: var(--accent-red);
+        }
+
+        /* Upload Button */
+        .upload-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 15px;
+            background-color: rgba(178, 230, 57, 0.1);
+            border: 2px dashed var(--accent-red);
+            border-radius: 10px;
+            color: var(--light-gray);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .upload-btn:hover {
+            background-color: rgba(178, 230, 57, 0.2);
+            border-color: var(--accent-gold);
+        }
+
+        .upload-btn i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+            color: var(--accent-gold);
+        }
+
+        /* Dimensions Dropdown */
+        .dimensions-select {
+            width: 100%;
+            padding: 15px;
+            background-color: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--metallic-gray);
+            border-radius: 10px;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: border-color 0.3s;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23b2e639' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 12px;
+        }
+
+        .dimensions-select:focus {
+            outline: none;
+            border-color: var(--accent-red);
+        }
+
+        /* Attachments Section */
+        .attachments-section {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(125, 125, 125, 0.3);
+        }
+
+        .optional-label {
+            color: var(--metallic-gray);
+            font-style: italic;
+            margin-left: 5px;
+        }
+
+        .attachments-input {
+            width: 100%;
+            padding: 15px;
+            background-color: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--metallic-gray);
+            border-radius: 10px;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .attachments-input:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+        }
+
+        .attachments-note {
+            color: var(--metallic-gray);
+            font-size: 0.9rem;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(90deg, var(--accent-red), #128C7E);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-size: 1.2rem;
+            margin-top: 40px;
+            box-shadow: 0 10px 30px rgba(178, 230, 57, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(178, 230, 57, 0.5);
+            background: linear-gradient(90deg, #128C7E, var(--accent-red));
+        }
+
+        .submit-btn:disabled {
+            background: var(--metallic-gray);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .submit-btn i {
+            margin-right: 10px;
+            animation: pulseIcon 2s infinite;
+        }
+
+        @keyframes pulseIcon {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #000;
+            padding: 40px 100px;
+            text-align: center;
+            border-top: 1px solid var(--secondary-dark);
+            margin-top: 80px;
+        }
+
+        .footer-logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo-img {
+            height: 60px;
+            width: auto;
+            border-radius: 50%;
+            margin-right: 15px;
+        }
+
+        .footer-logo-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            color: var(--accent-red);
+        }
+
+        .footer-text {
+            color: var(--metallic-gray);
+            max-width: 800px;
+            margin: 0 auto 20px;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.5);
+            background: rgba(0, 0, 0, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            border: 2px solid var(--accent-gold);
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.5s ease;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+        }
+
+        .notification.active {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+            pointer-events: all;
+        }
+
+        .notification-title {
+            color: var(--accent-red);
+            font-size: 2rem;
+            margin-bottom: 20px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .notification-text {
+            color: var(--light-gray);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .notification-close {
+            background-color: var(--accent-gold);
+            color: var(--primary-dark);
+            border: none;
+            padding: 12px 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .notification-close:hover {
+            background-color: var(--accent-red);
+            color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .artwork-section {
+                padding: 140px 40px 80px 40px;
+            }
+            
+            .main-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 80px;
+            }
+            
+            .artist-container, .form-container {
+                width: 100%;
+                max-width: 600px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .artist-scene {
+                width: 350px;
+                height: 350px;
+            }
+            
+            .section-title {
+                font-size: 3rem;
+            }
+            
+            .footer {
+                padding: 40px 60px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .site-header {
+                padding: 0 15px;
+                height: 60px;
+            }
+            
+            .header-logo {
+                height: 40px;
+                margin-right: 15px;
+            }
+            
+            .site-title {
+                font-size: 1.5rem;
+            }
+            
+            .artwork-section {
+                padding: 120px 30px 60px 30px;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .artist-scene {
+                width: 300px;
+                height: 300px;
+            }
+            
+            .form-container {
+                padding: 30px;
+            }
+            
+            .footer {
+                padding: 40px 30px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .artwork-section {
+                padding: 110px 20px 50px 20px;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .artist-scene {
+                width: 280px;
+                height: 280px;
+            }
+            
+            .cd-container {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .logo-center {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .logo-center-img {
+                width: 90px;
+                height: 90px;
+            }
+            
+            .intro-text {
+                font-size: 1.2rem;
+            }
+            
+            .footer {
+                padding: 30px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .form-title {
+                font-size: 1.8rem;
+            }
+            
+            .artist-scene {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .artist {
+                transform: translateX(-50%) scale(0.8);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <h3 class="notification-title">Submission Successful!</h3>
+        <p class="notification-text">Your artwork request has been sent to <span style="color: var(--accent-red)">mix8eat@gmail.com</span>. Our designers will contact you within 24 hours.</p>
+        <button class="notification-close">Close</button>
+    </div>
+
+    <!-- Cinematic Intro -->
+    <div id="cinematic-intro">
+        <div class="cd-container">
+            <div class="cd-disc">
+                <div class="cd-hole"></div>
+                <div class="logo-center">
+                    <img src="https://i.postimg.cc/wMv4Jv86/Whats-App-Image-2025-12-18-at-10-26-12-AM-(1).png" alt="MIX BEAT Logo" class="logo-center-img">
+                </div>
+            </div>
+        </div>
+        <div class="intro-text">Artwork Design Services</div>
+    </div>
+
+    <!-- Header with Logo -->
+    <header class="site-header">
+        <img src="https://i.postimg.cc/wMv4Jv86/Whats-App-Image-2025-12-18-at-10-26-12-AM-(1).png" alt="MIX BEAT Logo" class="header-logo">
+        <h1 class="site-title">MIX <span>BEAT</span> ARTWORK</h1>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Artwork Design Section -->
+        <section class="artwork-section">
+            <h2 class="section-title">PROFESSIONAL ARTWORK DESIGN</h2>
+            
+            <div class="main-container">
+                <!-- Artist Animation -->
+                <div class="artist-container">
+                    <div class="artist-scene">
+                        <!-- Stars Container -->
+                        <div class="stars-container" id="starsContainer"></div>
+                        
+                        <!-- Artist Character -->
+                        <div class="artist">
+                            <div class="artist-head"></div>
+                            <div class="artist-body"></div>
+                            <div class="artist-arms">
+                                <div class="arm left"></div>
+                                <div class="arm right"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Laptop -->
+                        <div class="laptop">
+                            <div class="laptop-screen">
+                                <div class="screen-content">
+                                    <div class="design-preview"></div>
+                                    <div class="design-layers">
+                                        <div class="layer"></div>
+                                        <div class="layer"></div>
+                                        <div class="layer"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="keyboard">
+                                <div class="enter-key" id="enterKey">
+                                    <span>ENTER</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 30px; color: var(--accent-gold); font-family: 'Orbitron', sans-serif; letter-spacing: 1px;">
+                        <i class="fas fa-magic" style="margin-right: 10px;"></i>
+                        Click ENTER to spark creativity!
+                    </div>
+                </div>
+                
+                <!-- Artwork Form -->
+                <div class="form-container">
+                    <h3 class="form-title">REQUEST ARTWORK DESIGN</h3>
+                    
+                    <form id="artworkForm">
+                        <!-- Artwork Description -->
+                        <div class="form-group">
+                            <label class="form-label required">Describe your artwork request</label>
+                            <textarea class="artwork-description" id="artworkDescription" 
+                                      placeholder="Please describe in detail what you want for your artwork. Include style preferences, color scheme, mood, and any specific elements you'd like to see..." 
+                                      required></textarea>
+                        </div>
+                        
+                        <!-- Reference Upload -->
+                        <div class="form-group">
+                            <label class="form-label">Upload reference artwork or inspiration</label>
+                            <div class="upload-btn" id="uploadReference">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span>Click to upload reference files</span>
+                            </div>
+                            <div style="color: var(--metallic-gray); font-size: 0.9rem; margin-top: 10px;">
+                                Accepted: JPG, PNG, PDF, AI, PSD (Max 10MB each)
+                            </div>
+                        </div>
+                        
+                        <!-- Dimensions -->
+                        <div class="form-group">
+                            <label class="form-label required">Choose artwork dimensions</label>
+                            <select class="dimensions-select" id="dimensionsSelect" required>
+                                <option value="" disabled selected>Select dimensions...</option>
+                                <option value="3000x3000">3000x3000px (Square - Album Cover)</option>
+                                <option value="1500x500">1500x500px (Banner - Social Media)</option>
+                                <option value="1080x1080">1080x1080px (Square - Instagram)</option>
+                                <option value="1080x1350">1080x1350px (Portrait - Instagram Story)</option>
+                                <option value="1200x628">1200x628px (Facebook Post)</option>
+                                <option value="1500x1500">1500x1500px (Spotify Canvas)</option>
+                                <option value="custom">Custom Dimensions (Specify in description)</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Attachments Section -->
+                        <div class="attachments-section">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    Attachments <span class="optional-label">(Optional)</span>
+                                </label>
+                                <input type="text" class="attachments-input" id="attachmentsInput" 
+                                       placeholder="Upload specific elements (logos, photos, text) via Google Drive link...">
+                                <div class="attachments-note">
+                                    Please provide Google Drive links for any specific elements you want included in your artwork.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Submit Button -->
+                        <button type="submit" class="submit-btn" id="submitBtn">
+                            <i class="fas fa-paper-plane"></i> SEND TO MIX8EAT@GMAIL.COM
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-logo-container">
+                <img src="https://i.postimg.cc/wMv4Jv86/Whats-App-Image-2025-12-18-at-10-26-12-AM-(1).png" alt="MIX BEAT Logo" class="footer-logo-img">
+                <div class="footer-logo-text">MIX BEAT ARTWORK</div>
+            </div>
+            <p class="footer-text">
+                Professional artwork design services for album covers, social media graphics, 
+                branding materials, and custom digital art. We bring your vision to life.
+            </p>
+            <p style="color: var(--metallic-gray);">© 2025 MIX BEAT ARTWORK. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Debugging console message
+        console.log('MIX BEAT Artwork Design - Page Loading...');
+        
+        // Wait for DOM to be fully loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM fully loaded and parsed');
+            
+            const intro = document.getElementById('cinematic-intro');
+            const mainContent = document.querySelector('.main-content');
+            const notification = document.getElementById('notification');
+            const notificationClose = document.querySelector('.notification-close');
+            const enterKey = document.getElementById('enterKey');
+            const starsContainer = document.getElementById('starsContainer');
+            const artworkForm = document.getElementById('artworkForm');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            // Debug elements
+            console.log('Intro element found:', !!intro);
+            console.log('Main content found:', !!mainContent);
+            
+            // Function to hide intro and show main content
+            function showMainContent() {
+                console.log('Showing main content...');
+                
+                // Hide intro with transition
+                if (intro) {
+                    intro.style.opacity = '0';
+                    
+                    // After transition, hide completely
+                    setTimeout(() => {
+                        intro.style.display = 'none';
+                        intro.classList.add('hidden');
+                        console.log('Intro hidden');
+                    }, 1000);
+                }
+                
+                // Show main content
+                if (mainContent) {
+                    mainContent.classList.add('active');
+                    console.log('Main content activated');
+                }
+            }
+            
+            // Set timeout to automatically show content after 4 seconds
+            console.log('Setting intro timeout...');
+            setTimeout(showMainContent, 4000);
+            
+            // Enter Key Click - Create Stars and Sparkles
+            if (enterKey) {
+                enterKey.addEventListener('click', function() {
+                    console.log('ENTER key clicked');
+                    
+                    // Animate the enter key
+                    this.style.transform = 'scale(0.9)';
+                    this.style.backgroundColor = 'var(--accent-gold)';
+                    
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1.1)';
+                    }, 100);
+                    
+                    setTimeout(() => {
+                        this.style.transform = '';
+                        this.style.backgroundColor = '';
+                    }, 300);
+                    
+                    // Create stars
+                    createStarsAndSparkles();
+                    
+                    // Play sound effect (optional - you can add actual sound file)
+                    playCreationSound();
+                });
+            }
+            
+            // Create stars and sparkles animation
+            function createStarsAndSparkles() {
+                if (!starsContainer) return;
+                
+                console.log('Creating stars and sparkles...');
+                
+                // Clear previous stars
+                starsContainer.innerHTML = '';
+                
+                // Create 15 stars
+                for (let i = 0; i < 15; i++) {
+                    // Create star
+                    const star = document.createElement('div');
+                    star.className = 'star';
+                    
+                    // Random position
+                    const x = Math.random() * 100;
+                    const y = Math.random() * 100;
+                    star.style.left = `${x}%`;
+                    star.style.top = `${y}%`;
+                    
+                    // Random size
+                    const size = 15 + Math.random() * 20;
+                    star.style.width = `${size}px`;
+                    star.style.height = `${size}px`;
+                    
+                    starsContainer.appendChild(star);
+                    
+                    // Animate star
+                    setTimeout(() => {
+                        star.style.opacity = '1';
+                        star.style.transform = `scale(1.5) rotate(${Math.random() * 360}deg)`;
+                        
+                        setTimeout(() => {
+                            star.style.opacity = '0';
+                            star.style.transform = 'scale(0.5)';
+                        }, 800);
+                    }, i * 50);
+                    
+                    // Create sparkles for some stars
+                    if (i % 3 === 0) {
+                        createSparkles(x, y, size);
+                    }
+                }
+            }
+            
+            // Create sparkles around a point
+            function createSparkles(x, y, size) {
+                const sparkleCount = 8;
+                
+                for (let i = 0; i < sparkleCount; i++) {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    
+                    // Position in circle around the star
+                    const angle = (i / sparkleCount) * Math.PI * 2;
+                    const distance = size / 2 + 10;
+                    const sparkleX = x + Math.cos(angle) * distance;
+                    const sparkleY = y + Math.sin(angle) * distance;
+                    
+                    sparkle.style.left = `${sparkleX}%`;
+                    sparkle.style.top = `${sparkleY}%`;
+                    
+                    // Random color
+                    const colors = ['#b2e639', '#d4af37', '#FFFFFF', '#FF6B6B'];
+                    sparkle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    
+                    if (starsContainer) {
+                        starsContainer.appendChild(sparkle);
+                    }
+                    
+                    // Animate sparkle
+                    setTimeout(() => {
+                        sparkle.style.opacity = '1';
+                        sparkle.style.transform = `scale(2) translate(${Math.cos(angle) * 20}px, ${Math.sin(angle) * 20}px)`;
+                        
+                        setTimeout(() => {
+                            sparkle.style.opacity = '0';
+                            sparkle.style.transform = 'scale(0)';
+                        }, 600);
+                    }, i * 30);
+                }
+            }
+            
+            // Play creation sound effect (simulated)
+            function playCreationSound() {
+                console.log('✨ Creative spark sound effect played!');
+            }
+            
+            // Form validation
+            if (artworkForm) {
+                artworkForm.addEventListener('input', function() {
+                    const description = document.getElementById('artworkDescription').value.trim();
+                    const dimensions = document.getElementById('dimensionsSelect').value;
+                    
+                    submitBtn.disabled = !(description && dimensions);
+                });
+            }
+            
+            // Reference upload button
+            const uploadReference = document.getElementById('uploadReference');
+            if (uploadReference) {
+                uploadReference.addEventListener('click', function() {
+                    console.log('File upload triggered');
+                    alert('File upload dialog would open here. In production, this would allow multiple file selection.');
+                });
+            }
+            
+            // Form submission
+            if (artworkForm) {
+                artworkForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    console.log('Form submitted');
+                    
+                    // Collect form data
+                    const description = document.getElementById('artworkDescription').value.trim();
+                    const dimensions = document.getElementById('dimensionsSelect').value;
+                    const dimensionsText = document.getElementById('dimensionsSelect').selectedOptions[0].text;
+                    const attachments = document.getElementById('attachmentsInput').value.trim();
+                    
+                    // Create email content
+                    const subject = 'Artwork Design Request - MIX BEAT ARTWORK';
+                    const body = `
+ARTWORK DESIGN REQUEST
+
+DESCRIPTION:
+${description}
+
+DIMENSIONS:
+${dimensionsText} (${dimensions})
+
+ATTACHMENTS/ADDITIONAL ELEMENTS:
+${attachments || 'No additional attachments provided.'}
+
+REQUEST DATE:
+${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString()}
+
+---
+Please provide Google Drive links for any reference files or specific elements.
+                    `;
+                    
+                    // Create mailto link
+                    const mailtoLink = `mailto:mix8eat@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                    
+                    console.log('Opening email client:', mailtoLink);
+                    
+                    // Open email client
+                    window.location.href = mailtoLink;
+                    
+                    // Show success notification after a delay
+                    setTimeout(() => {
+                        if (notification) {
+                            notification.classList.add('active');
+                            console.log('Notification shown');
+                        }
+                    }, 1000);
+                    
+                    // Trigger creative animation
+                    createStarsAndSparkles();
+                });
+            }
+            
+            // Close notification
+            if (notificationClose) {
+                notificationClose.addEventListener('click', function() {
+                    if (notification) {
+                        notification.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Add keyboard event for Enter key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && !e.target.matches('textarea, input, select')) {
+                    e.preventDefault();
+                    if (enterKey) {
+                        enterKey.click();
+                    }
+                }
+            });
+            
+            // Add some interactive effects to the artist scene
+            const artistScene = document.querySelector('.artist-scene');
+            if (artistScene) {
+                artistScene.addEventListener('mousemove', function(e) {
+                    const rect = this.getBoundingClientRect();
+                    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 20;
+                    const y = ((e.clientY - rect.top) / rect.height - 0.5) * 20;
+                    
+                    this.style.transform = `perspective(1000px) rotateY(${x}deg) rotateX(${-y}deg)`;
+                });
+                
+                artistScene.addEventListener('mouseleave', function() {
+                    this.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg)';
+                });
+            }
+            
+            // Emergency escape: If intro doesn't disappear after 6 seconds, force it
+            setTimeout(() => {
+                if (intro && intro.style.display !== 'none') {
+                    console.log('Emergency: Forcing intro to hide');
+                    showMainContent();
+                }
+            }, 6000);
+        });
+        
+        // Fallback in case DOMContentLoaded doesn't fire
+        window.addEventListener('load', function() {
+            console.log('Window fully loaded');
+            
+            const intro = document.getElementById('cinematic-intro');
+            const mainContent = document.querySelector('.main-content');
+            
+            // If intro is still visible after load, hide it
+            setTimeout(() => {
+                if (intro && intro.style.display !== 'none') {
+                    console.log('Load event: Hiding intro');
+                    intro.style.display = 'none';
+                    intro.classList.add('hidden');
+                    
+                    if (mainContent) {
+                        mainContent.classList.add('active');
+                    }
+                }
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
